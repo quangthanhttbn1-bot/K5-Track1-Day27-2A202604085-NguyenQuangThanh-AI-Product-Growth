@@ -114,6 +114,6 @@ Giờ tính từ lúc bắt đầu buổi. Giảng viên có thể xê dịch t�
 
 <!-- Viết ở Trạm 5, sau khi đã tô màu dashboard. Mỗi dòng một câu, có số. -->
 
-- Đèn bật trước: <!-- Điền: id và tên chỉ số, đang bao nhiêu, màu gì (XANH / VÀNG / ĐỎ / XÁM) -->
-- Luật chạy đầu tiên: <!-- Điền: "Luật N", vì số nào trong Khối 2 vượt ngưỡng nào -->
-- Tôi sẽ KHÔNG: <!-- Điền: việc bạn sẽ không làm dù đèn đỏ (vế KHÔNG THÌ của luật đó) -->
+- Đèn bật trước: L1 · Partner activation 30 ngày, chỉ 2 trong 14 nhà xe được giới thiệu có hành khách thật gọi tới bot trong 30 ngày sau ký (≈ 14,3%), ĐỎ (ngưỡng đỏ < 30%).
+- Luật chạy đầu tiên: Luật 1 ⏹, vì L1 ≈ 14,3% < 30% suốt 60 ngày đầu, chia 2 nhóm 30 ngày thì nhóm tốt nhất cũng chỉ 2/7 ≈ 28,6%: dừng nhận nhà xe mới 4 tuần, gọi 9 nhà xe chưa bật để cài chuyển hotline cùng họ.
+- Tôi sẽ KHÔNG: xin nền tảng giới thiệu thêm nhà xe hay tìm nền tảng thứ hai để bù số, và không báo cáo "14 nhà xe đã ký" như tăng trưởng khi 9 nhà xe chưa có một cuộc gọi thật nào.
