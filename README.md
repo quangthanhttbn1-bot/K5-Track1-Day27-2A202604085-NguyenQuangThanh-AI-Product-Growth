@@ -98,7 +98,7 @@ Giờ tính từ lúc bắt đầu buổi. Giảng viên có thể xê dịch t�
 
 - Họ và tên: Nguyễn Quang Thành
 - Mã học viên: 2A202604085
-- Lớp: <!-- Điền -->
+- Lớp: Track 1
 - Bài đã chọn: C · Tổng đài AI đặt vé
 
 | Trạm | Ở đâu |

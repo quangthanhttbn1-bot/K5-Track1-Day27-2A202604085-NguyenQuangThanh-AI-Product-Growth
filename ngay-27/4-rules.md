@@ -20,7 +20,7 @@ Cách làm: [docs/06](../docs/06-tram-4-luat.md). Khuôn: **NẾU** chỉ số v
 - NẾU: O1 > 380đ/phút (đỏ, trung bình 7 ngày)
 - TRONG: 2 tuần liên tiếp
 - VÀ: mỗi tuần có ít nhất 5.000 phút tính tiền, để vài cuộc gọi dài bất thường không kéo lệch trung bình
-- THÌ: Dừng mọi thay đổi prompt, mô hình hay giọng đọc đã đẩy lên trong 2 tuần đó và quay về phiên bản bot trước; giới hạn bot hỏi lại tối đa 2 lần cho cùng một thông tin rồi chuyển nhân viên; tách chi phí theo bốn khoản (nhận giọng nói, mô hình ngôn ngữ, đọc giọng nói, tổng đài) để biết khoản nào tăng
+- THÌ: Dừng đẩy thêm thay đổi prompt, mô hình hay giọng đọc; lấy 20 cuộc gọi có chi phí mỗi phút cao nhất, tách chi phí theo bốn khoản (nhận giọng nói, mô hình ngôn ngữ, đọc giọng nói, tổng đài) và theo loại cuộc gọi (hỏi giờ, đặt vé, đổi vé); quay về phiên bản trước chỉ cho thay đổi gây ra khoản tăng, chạy thử lại 50 cuộc gọi mẫu trước khi đẩy lên
 - KHÔNG THÌ: Không đổi ngay sang mô hình hay dịch vụ nhận giọng nói rẻ nhất khi chưa chạy thử trên cùng tập cuộc gọi và so O2; không tăng giá phút với nhà xe để bù chi phí
 
 ## Luật 3 · O4 Ký xong bao lâu có hành khách thật đầu tiên
@@ -33,7 +33,7 @@ Cách làm: [docs/06](../docs/06-tram-4-luat.md). Khuôn: **NẾU** chỉ số v
 ## Luật 4 · G2 Lãi gộp sau chia ⏹
 - NẾU: G2 < 36,7% (đỏ)
 - TRONG: 2 tháng đối soát liên tiếp
-- VÀ: Luật 2 đã chạy ít nhất một lần mà G2 vẫn đỏ, tức chi phí AI không còn kéo xuống được bằng kỹ thuật
+- VÀ: đã đối chiếu hoá đơn nhà cung cấp với log phút của cùng tháng và loại được chi phí ghi lệch kỳ, tức mức đỏ là thật chứ không do hoá đơn về muộn
 - THÌ: Đàm phán lại phần chia với nền tảng xuống tối đa 47% (với chi phí AI 380đ/phút thì doanh thu thuần cần ≥ 380 ÷ 60% ≈ 633đ/phút, tức phần chia ≤ (1.200 − 633) ÷ 1.200 ≈ 47%); dừng nhận nhà xe mới qua nền tảng cho tới khi ký phụ lục mới
 - KHÔNG THÌ: Không cố bù bằng cách ký thêm nhà xe hay đẩy thêm phút: mỗi phút thêm vẫn mang cùng biên mỏng đó, bán nhiều hơn không làm biên dày lên
 
@@ -41,8 +41,8 @@ Cách làm: [docs/06](../docs/06-tram-4-luat.md). Khuôn: **NẾU** chỉ số v
 - NẾU: O2 cao hơn mốc TỰ ĐO của chính nó (trung bình 2 tuần 14/12–27/12/2026) từ 5 điểm % trở lên
 - TRONG: 2 tuần liên tiếp
 - VÀ: mỗi tuần có ít nhất 1.000 cuộc gọi hành khách thật
-- THÌ: Nghe lại 50 cuộc gọi bị chuyển hoặc cúp máy gần nhất, gắn nhãn lý do, sửa luồng hội thoại cho lý do đứng đầu; đóng băng việc bật bot cho tuyến hay nhà xe có kịch bản mới cho tới khi O2 về lại dưới mức kích hoạt
-- KHÔNG THÌ: Không tắt hay giấu nút chuyển sang nhân viên để kéo O2 xuống: hành khách sẽ kẹt với bot, nhà xe mất vé và rời đi
+- THÌ: Nghe lại 50 cuộc gọi chọn có chủ đích (20 cúp máy giữa chừng, 20 chuyển nhân viên, 10 bot tự xử lý nhưng dài bất thường), gắn nhãn lý do (không nghe rõ giọng, hiểu sai ý định, thiếu dữ liệu chuyến, lỗi API đặt vé, khách muốn gặp người, bot trả lời sai), sửa luồng cho lý do đứng đầu; đóng băng việc bật bot cho tuyến hay nhà xe có kịch bản mới cho tới khi O2 về lại dưới mức kích hoạt
+- KHÔNG THÌ: Không tắt hay giấu nút chuyển sang nhân viên để kéo O2 xuống, và không ép bot giữ lại các yêu cầu cần người (đổi vé, huỷ vé, khiếu nại): hành khách sẽ kẹt với bot, nhà xe mất vé và rời đi
 
 Ghi chú luật 5: O2 chưa có ngưỡng xanh / vàng / đỏ (TỰ ĐO, có mốc ngày 28/12/2026), nên luật dùng mức tăng so với chính mốc đó. Mức 5 điểm % là mức tăng đủ lớn để không phải dao động tuần thường; nó chỉ dùng tới khi có mốc thật ngày 28/12/2026.
 
@@ -50,3 +50,4 @@ Ghi chú luật 5: O2 chưa có ngưỡng xanh / vàng / đỏ (TỰ ĐO, có m�
 
 - Khi đẩy O1 (chi phí AI mỗi phút) xuống, O2 không được cao hơn mức tuần trước khi thay đổi quá 2 điểm %; vượt thì thay đổi đó không tính là thắng và phải quay về bản cũ, dù chi phí đã giảm.
 - Khi đẩy L1 (kích hoạt nhà xe) lên, O2 của nhóm nhà xe mới không được cao hơn nhóm nhà xe cũ quá 3 điểm %; vượt nghĩa là đang bật bot cho nhà xe chưa sẵn sàng, kích hoạt đó không tính là thắng.
+- Khi đẩy bất kỳ chỉ số nào ở trên, số cuộc gọi bot báo "đã đặt vé" mà phần mềm nền tảng không có mã vé tương ứng phải bằng 0. Chỉ cần một ca là tắt chức năng tự chốt vé, chuyển các cuộc đặt vé sang nhân viên ngay trong ngày, không chờ đủ 2 tuần hay đủ mẫu.

@@ -27,13 +27,13 @@ Ngoài dashboard, hai chỉ số trong bộ B2B2C của deck tính được từ
 ## 5 luật (⏹ = luật ngừng)
 
 1. ⏹ NẾU L1 < 30% TRONG 2 nhóm tuần ký liên tiếp VÀ mỗi nhóm ≥ 5 nhà xe THÌ dừng nhận nhà xe mới 4 tuần, gọi từng nhà xe chưa kích hoạt để cài chuyển hotline cùng họ KHÔNG THÌ xin thêm nhà xe hay tìm nền tảng thứ hai để bù số, hay khoe "số nhà xe đã ký".
-2. ⏹ NẾU O1 > 380đ/phút TRONG 2 tuần liên tiếp VÀ mỗi tuần ≥ 5.000 phút THÌ dừng các thay đổi bot gần đây và quay về bản trước, giới hạn hỏi lại 2 lần KHÔNG THÌ đổi ngay sang mô hình rẻ nhất chưa thử, hay tăng giá phút.
+2. ⏹ NẾU O1 > 380đ/phút TRONG 2 tuần liên tiếp VÀ mỗi tuần ≥ 5.000 phút THÌ dừng đẩy thay đổi bot, tách chi phí 20 cuộc gọi đắt nhất theo khoản và loại cuộc gọi, quay về bản trước chỉ cho thay đổi gây tăng KHÔNG THÌ đổi ngay sang mô hình rẻ nhất chưa thử, hay tăng giá phút.
 3. NẾU O4 > 60 ngày TRONG 2 tuần liên tiếp VÀ ≥ 3 nhà xe ký quá 30 ngày chưa có cuộc gọi THÌ gọi từng nhà xe đó, cài chuyển hotline cùng họ trong tuần, gửi checklist cài đặt khi ký KHÔNG THÌ tặng phút miễn phí hay giảm giá.
-4. ⏹ NẾU G2 < 36,7% TRONG 2 tháng đối soát liên tiếp VÀ Luật 2 đã chạy THÌ đàm phán phần chia nền tảng xuống ≤ 47%, dừng nhận nhà xe mới tới khi ký phụ lục KHÔNG THÌ ký thêm nhà xe hay đẩy thêm phút để bù biên.
-5. NẾU O2 cao hơn mốc của chính nó ≥ 5 điểm % TRONG 2 tuần liên tiếp VÀ mỗi tuần ≥ 1.000 cuộc gọi THÌ nghe 50 cuộc gọi lỗi, sửa luồng có lý do đứng đầu KHÔNG THÌ tắt nút chuyển sang nhân viên.
+4. ⏹ NẾU G2 < 36,7% TRONG 2 tháng đối soát liên tiếp VÀ đã đối chiếu hoá đơn với log phút để loại chi phí ghi lệch kỳ THÌ đàm phán phần chia nền tảng xuống ≤ 47%, dừng nhận nhà xe mới tới khi ký phụ lục KHÔNG THÌ ký thêm nhà xe hay đẩy thêm phút để bù biên.
+5. NẾU O2 cao hơn mốc của chính nó ≥ 5 điểm % TRONG 2 tuần liên tiếp VÀ mỗi tuần ≥ 1.000 cuộc gọi THÌ nghe 50 cuộc gọi chọn có chủ đích (20 cúp máy, 20 chuyển người, 10 dài bất thường), sửa luồng có lý do đứng đầu KHÔNG THÌ tắt nút chuyển sang nhân viên hay ép bot giữ yêu cầu đổi, huỷ vé.
 
-- GUARDRAIL: Khi kéo O1 xuống, O2 không được tăng quá 2 điểm % so với tuần trước thay đổi; khi đẩy L1 lên, O2 của nhóm nhà xe mới không được cao hơn nhóm cũ quá 3 điểm %. Vượt thì không tính là thắng.
-- LUẬT CHẠY ĐẦU TIÊN: Luật 1, vì L1 = 2/14 ≈ 14,3% < 30% suốt 60 ngày đầu. Chia 14 nhà xe thành 2 nhóm 30 ngày (khoảng 7 nhà xe mỗi nhóm, đủ ≥ 5): chỉ có 2 nhà xe đạt, nên nhóm tốt nhất cũng chỉ 2/7 ≈ 28,6% < 30%, cả hai nhóm đều đỏ. Các luật khác chưa chạy: Luật 3 cần O4 > 60 ngày (đang 34); Luật 2, 4, 5 chưa có số chi phí AI thật hay mốc O2.
+- GUARDRAIL: Khi kéo O1 xuống, O2 không được tăng quá 2 điểm % so với tuần trước thay đổi; khi đẩy L1 lên, O2 của nhóm nhà xe mới không được cao hơn nhóm cũ quá 3 điểm %. Vượt thì không tính là thắng. Số lần bot báo "đã đặt vé" mà nền tảng không có mã vé phải bằng 0: một ca là tắt tự chốt vé ngay trong ngày.
+- LUẬT CHẠY ĐẦU TIÊN: Luật 1, vì L1 = 2/14 ≈ 14,3% < 30% suốt 60 ngày đầu. Chia 14 nhà xe thành 2 nhóm 30 ngày (khoảng 7 nhà xe mỗi nhóm, đủ ≥ 5): chỉ có 2 nhà xe đạt, nên nhóm tốt nhất cũng chỉ 2/7 ≈ 28,6% < 30%, cả hai nhóm đều đỏ. Các luật khác chưa chạy: Luật 3 cần O4 > 60 ngày (đang 34); Luật 2, 4, 5 chưa có số chi phí AI thật hay mốc O2. Luật đã được red-team sau khi tô màu; chỉ sửa vế THÌ, VÀ và guardrail, không sửa ngưỡng hay vế NẾU, nên luật chạy đầu tiên không đổi.
 
 Giới hạn của lập luận trên: Khối 2 không ghi ngày ký từng nhà xe, nên việc chia 2 nhóm 30 ngày là giả định; vài nhà xe ký gần đây có thể chưa đủ 30 ngày.
 
